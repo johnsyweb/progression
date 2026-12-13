@@ -9,7 +9,7 @@ Dependabot’s npm ecosystem does not refresh `aube-lock.yaml`. After migrating 
 ## Decision
 
 1. **Mend Renovate (hosted)** owns npm and GitHub Actions updates via [johnsyweb/renovate-config](https://github.com/johnsyweb/renovate-config) (extends jdx’s preset).
-2. **aube-lock workflow** on `renovate/**` regenerates `aube-lock.yaml`, runs `./script/cibuild`, and publishes Check Runs on the final HEAD so automerge does not need a GitHub App.
+2. **aube-lock workflow** on `renovate/**` regenerates `aube-lock.yaml`, runs `./script/cibuild`, and publishes Check Runs on the final HEAD so automerge does not need a GitHub App. The `require-ci-clean-build` ruleset requires a Check Run named `renovate-verify`; aube-lock publishes that on Renovate pushes, and **cicd** publishes the same name for other pull requests after **build** / **lint-test** / **lighthouse** so human PRs are not blocked.
 3. **Renovate membership** is declared in [johnsyweb/github-infra](https://github.com/johnsyweb/github-infra).
 4. **Atomic cutover** — remove `.github/dependabot.yml` and `dependabot-auto-merge.yml` in the same change as Renovate lands.
 5. **Cooling** — Renovate `minimumReleaseAge: 7 days`; aube `minimumReleaseAge: 10080` (minutes).

@@ -205,6 +205,16 @@ jobs:
             echo "::warning::README screenshot changed. Run 'aube run generate:screenshot' locally and commit assets/screenshot.png."
           fi
 
+  # Branch ruleset requires renovate-verify. aube-lock publishes it on renovate/**
+  # pushes; this job covers every other pull request so merges are not blocked.
+  renovate-verify:
+    needs: [build, lint-test, lighthouse]
+    if: github.event_name == 'pull_request' && !startsWith(github.head_ref, 'renovate/')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Non-Renovate merge gate
+        run: echo "CI jobs green; renovate-verify satisfied for non-Renovate PRs."
+
   build-for-deploy:
     runs-on: ubuntu-latest
     needs: [build, lint-test, lighthouse, screenshot]
