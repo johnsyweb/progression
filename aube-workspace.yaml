@@ -8,8 +8,20 @@ allowBuilds: {}
 overrides:
   source-map-js: ">=1.2.2"
   # Stay on undici 7.x — jsdom 29 imports wrap-handler.js removed in undici 8.
-  undici: ">=7.29.1 <8"
+  undici: ">=7.30.1 <8"
+  cross-spawn: ">=7.1.1"
+  minimatch: ">=11.0.8"
+  ws: ">=8.23.0"
+  zod: ">=4.6.6"
+  fast-uri: ">=3.1.9"
 # Security bumps younger than the cooling window (remove once aged in).
 minimumReleaseAgeExclude:
   - source-map-js
   - undici
+# chromium-bidi moved from GitHub Actions OIDC (trusted publisher) to
+# chrome-devtools-npm@google.com with registry signatures only. aube does not
+# count those as trust evidence, so Chrome-for-Testing version lines (157+)
+# fail trustPolicy=no-downgrade. Bare name: Chrome-style prereleases keep
+# changing and cannot be matched with a durable semver range. Reviewed 2026-12.
+trustPolicyExclude:
+  - chromium-bidi

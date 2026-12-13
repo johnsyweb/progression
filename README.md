@@ -58,7 +58,7 @@ sleep 5 && aube run generate:screenshot
 aube run generate:icons
 ```
 
-Dependency updates are owned by [Mend Renovate](https://docs.renovatebot.com/) via [johnsyweb/renovate-config](https://github.com/johnsyweb/renovate-config) (seven-day cooling, automerge when CI is green; `aube-lock` regenerates `aube-lock.yaml` on Renovate branches). See [docs/adr/0002-renovate-for-dependency-updates.md](docs/adr/0002-renovate-for-dependency-updates.md).
+Dependency updates are owned by [Mend Renovate](https://docs.renovatebot.com/) via [johnsyweb/renovate-config](https://github.com/johnsyweb/renovate-config) (seven-day cooling, automerge when CI is green; `aube-lock` regenerates `aube-lock.yaml` on Renovate branches and publishes `renovate-verify`). Non-Renovate PRs get a matching `renovate-verify` job from [CI/CD](.github/workflows/cicd.yml) after the required checks. See [docs/adr/0002-renovate-for-dependency-updates.md](docs/adr/0002-renovate-for-dependency-updates.md).
 
 Tests use Vitest (`aube run test:run` or `aube test`). Layout under `src/` is the Vite app entry, progress bar, date/status helpers, and build plugins.
 
@@ -71,7 +71,7 @@ aube run setup:branch-protection
 # or: bash scripts/apply-branch-protection.sh owner/repo main
 ```
 
-That enables repository auto-merge and a ruleset requiring `build`, `lint-test`, and `lighthouse`. Strict “branch up to date with `main`” is off so auto-merge is not stuck waiting for Update branch. Re-run the script after changing it.
+That enables repository auto-merge and a ruleset requiring `renovate-verify`, `build`, `lint-test`, and `lighthouse`. Strict “branch up to date with `main`” is off so auto-merge is not stuck waiting for Update branch. Re-run the script after changing it.
 
 ## Releasing
 
