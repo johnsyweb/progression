@@ -30,7 +30,7 @@
     "@types/node": "^26.0.0",
     "@typescript-eslint/eslint-plugin": "^8.68.0",
     "@typescript-eslint/parser": "^8.70.0",
-    "@vitest/coverage-v8": "^4.1.12",
+    "@vitest/coverage-v8": "^5.0.0",
     "eslint": "^10.11.0",
     "globals": "^17.12.0",
     "html2canvas": "^1.4.1",
@@ -43,7 +43,7 @@
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.70.0",
     "vite": "^8.3.3",
-    "vitest": "^4.1.12"
+    "vitest": "^5.0.0"
   },
   "packageManager": "aube@1.40.0"
 }
