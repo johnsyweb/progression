@@ -18,8 +18,5 @@ export default defineConfig({
       },
     },
   },
-  plugins: [
-    htmlTransformPlugin(base),
-    buildPlugin(siteUrl, base),
-  ],
+  plugins: [htmlTransformPlugin(base), buildPlugin(siteUrl, base)],
 });
