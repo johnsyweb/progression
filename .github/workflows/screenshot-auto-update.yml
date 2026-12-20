@@ -59,9 +59,7 @@ jobs:
 
       - name: Create screenshot update PR
         env:
-          # GITHUB_TOKEN pushes do not start other workflows (recursive-run guard). Use a PAT
-          # so CI runs on the screenshot PR; see https://docs.github.com/en/actions/concepts/security/github_token#when-github_token-triggers-workflow-runs
-          GH_TOKEN: ${{ secrets.SCREENSHOT_PR_PAT || github.token }}
+          GH_TOKEN: ${{ github.token }}
           # Avoid pre-push (build + lighthouse preview on 4173) while port is still in use.
           HUSKY: '0'
         run: |
