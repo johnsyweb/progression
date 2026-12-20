@@ -8,8 +8,8 @@ import {
   statSync,
 } from "fs";
 import { join, resolve } from "path";
-import { generateSitemap } from "../utils/generateSitemap";
-import { fillLandingPageMeta } from "./landingPageMeta";
+import { generateSitemap } from "../utils/generateSitemap.ts";
+import { fillLandingPageMeta } from "./landingPageMeta.ts";
 
 function generateManifest(): string {
   const manifest = {
