@@ -2,7 +2,7 @@ import {
   parseDateFromPath,
   calculateProgress,
   parseTitleFromPath,
-} from "./utils/dateParser";
+} from "./utils/dateParser.ts";
 
 export interface ProgressBarData {
   start: Date;

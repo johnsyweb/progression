@@ -1,7 +1,7 @@
 import type { Plugin } from "vite";
 import type { IncomingMessage } from "http";
-import { getProgressBarData } from "../progressBar";
-import { generateStatusText } from "../utils/progressStatus";
+import { getProgressBarData } from "../progressBar.ts";
+import { generateStatusText } from "../utils/progressStatus.ts";
 
 export function htmlTransformPlugin(basePath: string = "/"): Plugin {
   return {

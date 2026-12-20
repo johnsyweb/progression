@@ -1,6 +1,6 @@
 import { defineConfig } from "vite";
-import { htmlTransformPlugin } from "./src/server/htmlTransform";
-import { buildPlugin } from "./src/server/buildPlugin";
+import { htmlTransformPlugin } from "./src/server/htmlTransform.ts";
+import { buildPlugin } from "./src/server/buildPlugin.ts";
 
 const base = process.env.BASE_URL || "/progression/";
 const siteUrl = base.startsWith("http") ? base : "https://www.johnsy.com";
@@ -18,8 +18,5 @@ export default defineConfig({
       },
     },
   },
-  plugins: [
-    htmlTransformPlugin(base),
-    buildPlugin(siteUrl, base),
-  ],
+  plugins: [htmlTransformPlugin(base), buildPlugin(siteUrl, base)],
 });
