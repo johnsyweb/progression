@@ -46,3 +46,12 @@ describe("fillLandingPageMeta", () => {
     expect(html).not.toMatch(/content=""/);
   });
 });
+
+describe("landing page meta description", () => {
+  it("is 120 to 160 characters so search engines do not flag it", () => {
+    const description = metaContent(template, "name", "description");
+
+    expect(description.length).toBeGreaterThanOrEqual(120);
+    expect(description.length).toBeLessThanOrEqual(160);
+  });
+});

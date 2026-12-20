@@ -16,7 +16,7 @@ function generateManifest(): string {
     name: "Progress | www.johnsy.com",
     short_name: "Progress",
     description:
-      "Track progress through time with a visual progress bar. Set start and end dates to see how far you've come.",
+      "Track progress through time with a visual progress bar. Set start and end dates to see how far you've come. Keyboard shortcuts, light and dark modes.",
     start_url: ".",
     display: "standalone",
     theme_color: "#1565c0",
