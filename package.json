@@ -17,8 +17,7 @@
     "precommit": "aube run format:check && aube run lint && aube run typecheck && aube run build && aube run test:run",
     "prepare": "husky",
     "lighthouse": "tsx scripts/run-lighthouse.ts",
-    "generate:screenshot:build": "tsc --ignoreConfig --ignoreDeprecations 6.0 --types node scripts/generate-readme-screenshot.ts --outDir scripts --esModuleInterop --skipLibCheck --module es2020 --target es2020 --moduleResolution node",
-    "generate:screenshot": "aube run generate:screenshot:build && node scripts/generate-readme-screenshot.js",
+    "generate:screenshot": "tsx scripts/generate-readme-screenshot.ts",
     "generate:icons": "tsx scripts/generate-icons.ts",
     "setup:branch-protection": "bash scripts/apply-branch-protection.sh"
   },
@@ -30,6 +29,7 @@
     "@types/node": "^26.0.0",
     "@typescript-eslint/eslint-plugin": "^8.68.0",
     "@typescript-eslint/parser": "^8.70.0",
+    "@typescript/native": "npm:typescript@^7.0.2",
     "@vitest/coverage-v8": "^5.0.0",
     "eslint": "^10.11.0",
     "globals": "^17.12.0",
@@ -40,7 +40,7 @@
     "playwright": "^1.63.0",
     "prettier": "^3.9.6",
     "tsx": "^4.23.15",
-    "typescript": "^6.0.3",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
     "typescript-eslint": "^8.70.0",
     "vite": "^8.3.3",
     "vitest": "^5.0.0"
