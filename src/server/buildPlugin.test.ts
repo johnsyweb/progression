@@ -46,6 +46,20 @@ describe("Build Plugin", () => {
     }
   });
 
+  it("should give index.html a canonical URL without running scripts", () => {
+    const html = readFileSync(join(distPath, "index.html"), "utf-8");
+
+    expect(html).toContain(
+      '<link rel="canonical" href="https://www.johnsy.com/progression/" />'
+    );
+  });
+
+  it("should leave the 404.html canonical for the page script to set", () => {
+    const html = readFileSync(join(distPath, "404.html"), "utf-8");
+
+    expect(html).toContain('<link rel="canonical" href="" />');
+  });
+
   it("should copy assets directory when present", () => {
     const assetsSourceDir = resolve(process.cwd(), "assets");
     const assetsDestDir = join(distPath, "assets");

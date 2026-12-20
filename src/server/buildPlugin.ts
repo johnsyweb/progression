@@ -9,13 +9,14 @@ import {
 } from "fs";
 import { join, resolve } from "path";
 import { generateSitemap } from "../utils/generateSitemap";
+import { fillLandingPageMeta } from "./landingPageMeta";
 
 function generateManifest(): string {
   const manifest = {
     name: "Progress | www.johnsy.com",
     short_name: "Progress",
     description:
-      "Track progress through time with a visual progress bar. Set start and end dates to see how far you've come.",
+      "Track progress through time with a visual progress bar. Set start and end dates to see how far you've come. Keyboard shortcuts, light and dark modes.",
     start_url: ".",
     display: "standalone",
     theme_color: "#1565c0",
@@ -70,8 +71,13 @@ export function buildPlugin(baseUrl: string, basePath: string): Plugin {
             html = html.replace(/<head>/, `<head>\n    ${baseTag}`);
           }
 
-          writeFileSync(htmlPath, html);
+          const normalizedBasePath =
+            basePath === "/" ? "" : basePath.replace(/\/$/, "");
+          const pageUrl = `${baseUrl}${normalizedBasePath}/`;
+          const imageUrl = `${baseUrl}${normalizedBasePath}/assets/screenshot.png`;
+          writeFileSync(htmlPath, fillLandingPageMeta(html, pageUrl, imageUrl));
 
+          // 404.html serves every dated URL; the page script sets its own canonical.
           const notFoundHtmlPath = join(options.dir, "404.html");
           writeFileSync(notFoundHtmlPath, html);
 
