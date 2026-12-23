@@ -82,3 +82,7 @@ If CI reports screenshot drift, regenerate with `aube run generate:screenshot` a
 ## SEO and home screen
 
 Open Graph tags, JSON-LD, canonical URLs, and a build-time `sitemap.xml` support sharing. The build fills the landing page's canonical, Open Graph, and JSON-LD URLs so crawlers that skip scripts still see them; the page script then sets them for each dated URL. Keep the meta description in `src/index.html` between 120 and 160 characters. Home-screen icons come from `assets/icon.svg` (PNGs via `aube run generate:icons`) and `manifest.webmanifest` emitted at build time.
+
+## Dependency audit
+
+Dependencies are audited on every pull request and push to `main`, and weekly by the [`aube-audit`](.github/workflows/aube-audit.yml) workflow.
