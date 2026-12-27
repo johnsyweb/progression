@@ -9,11 +9,11 @@ Dependabot’s npm ecosystem does not refresh `aube-lock.yaml`. After migrating 
 ## Decision
 
 1. **Mend Renovate (hosted)** owns npm and GitHub Actions updates via [johnsyweb/renovate-config](https://github.com/johnsyweb/renovate-config) (extends jdx’s preset).
-2. **aube-lock workflow** on `renovate/**` regenerates `aube-lock.yaml`, runs `./script/cibuild`, and publishes Check Runs on the final HEAD so automerge does not need a GitHub App. The `require-ci-clean-build` ruleset requires a Check Run named `renovate-verify`; aube-lock publishes that on Renovate pushes, and **cicd** publishes the same name for other pull requests after **build** / **lint-test** / **lighthouse** so human PRs are not blocked.
+2. **aube-lock workflow** on `renovate/**` regenerates `aube-lock.yaml`, runs `./script/cibuild`, and publishes the `renovate-verify` Check Run on the final HEAD. After a lockfile commit it starts the CI workflows with `workflow_dispatch`, so the real required checks run on that commit. It never publishes copies of those checks: a copy can pass before the real CI has finished. The `require-ci-clean-build` ruleset requires a Check Run named `renovate-verify`; aube-lock publishes that on Renovate pushes, and **cicd** publishes the same name for other pull requests after **build** / **lint-test** / **lighthouse** so human PRs are not blocked.
 3. **Renovate membership** is declared in [johnsyweb/github-infra](https://github.com/johnsyweb/github-infra).
 4. **Atomic cutover** — remove `.github/dependabot.yml` and `dependabot-auto-merge.yml` in the same change as Renovate lands.
 5. **Cooling** — Renovate `minimumReleaseAge: 7 days`; aube `minimumReleaseAge: 10080` (minutes).
-6. **Automerge** — Renovate platform automerge for all update types after green checks; majors stay in separate PRs.
+6. **Automerge** — `platformAutomerge` is false in the shared preset, so Renovate itself merges once every check and status is green, not only the required ones; majors stay in separate PRs.
 7. **Commits** — Conventional Commits `chore(deps): …`.
 8. **Local** — `mise run update-deps` runs `aube outdated` then `aube update` (within ranges). `mise run update` remains “refresh after git pull”.
 9. **allowBuilds** — fail closed; human review when a new lifecycle script appears.
